@@ -26,9 +26,6 @@ st.set_page_config(
  
 # This function changes a normal number like 100000
 # into the German-style format 100.000,00 €
-#
-# The actual number stays unchanged.
-# This only changes how it looks when displayed.
 def format_euro(value):
     formatted_value = f"{value:,.2f}"
     formatted_value = formatted_value.replace(",", "X")
@@ -47,7 +44,7 @@ priority_1 = Priority("Priority 1", 0.60)
 priority_2 = Priority("Priority 2", 0.55)
 priority_3 = Priority("Priority 3", 0.60)
  
-# Put all Priorities into one list so that we can
+# Puts all Priorities into one list so that we can
 # use them in the Priority dropdown
 priorities = [priority_1, priority_2, priority_3]
  
@@ -161,12 +158,12 @@ st.divider()
 # PRIORITY
 # --------------------------------------------------
  
-# No Priority is automatically selected.
+
 # The next level only appears after the user selects one.
 selected_priority = st.selectbox(
     "Priority",
     priorities,
-    index=None,
+    index=None,  # No Priority is automatically selected.
     placeholder="Select a Priority...",
     format_func=lambda priority: priority.name
 )
